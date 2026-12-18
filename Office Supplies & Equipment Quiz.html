@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Office Supplies &amp; Equipment Quiz — UCO Angers</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-pop {
+      animation: popIn 0.25s ease-out both;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="bg-[#0f294a] text-white shadow-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">
+            Office Supplies &amp; Equipment Quiz
+          </h1>
+          <p class="text-xs text-slate-300 leading-tight">
+            UCO &bull; Angers, France
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="nav-setup-btn" type="button"
+          class="hidden px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs sm:text-sm font-semibold transition cursor-pointer">
+          Home
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== VIEW 1: SETUP & HOME ==================== -->
+    <section id="view-setup" class="max-w-2xl mx-auto space-y-6 animate-pop">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-8 sm:p-10 text-center">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[#0f294a]/10 text-[#0f294a] mb-4">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0f294a]">Ready to Practice?</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-md mx-auto">
+          Identify 54 common office supplies and pieces of equipment by typing the correct English name for each photograph.
+        </p>
+
+        <!-- Shuffle Toggle -->
+        <div class="mt-7 flex justify-center">
+          <label class="inline-flex items-center gap-2.5 bg-slate-50 border border-slate-200 px-5 py-3 rounded-2xl cursor-pointer select-none">
+            <input id="shuffle-toggle" type="checkbox" checked class="w-4 h-4 accent-[#0f294a] rounded cursor-pointer" />
+            <span class="text-sm font-semibold text-slate-700">Shuffle items</span>
+          </label>
+        </div>
+
+        <!-- Start Button -->
+        <div class="mt-7 pt-6 border-t border-slate-100 flex justify-center">
+          <button id="start-quiz-btn" type="button"
+            class="w-full sm:w-auto px-10 py-4 rounded-2xl bg-[#0f294a] hover:bg-[#163a66] text-white font-bold text-base shadow-lg shadow-[#0f294a]/20 transition transform active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2">
+            <span>Start Quiz</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: QUIZ ==================== -->
+    <section id="view-quiz" class="hidden max-w-2xl mx-auto animate-pop">
+
+      <!-- Progress & Score Bar -->
+      <div class="mb-5">
+        <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-slate-700 mb-2">
+          <div class="flex items-center gap-2">
+            <span id="quiz-mode-badge" class="hidden px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-wide">
+              Review Mode
+            </span>
+            <span id="quiz-counter" class="text-slate-600">Item 1 of 54</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
+              Score: <span id="quiz-score">0</span>
+            </span>
+          </div>
+        </div>
+        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Quiz Card -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8">
+
+        <!-- Image Stage -->
+        <div class="relative w-full aspect-[4/3] bg-white rounded-2xl border border-slate-200 overflow-hidden flex items-center justify-center mb-5 p-3">
+          <img id="quiz-image" src="" alt="Office item" class="max-w-full max-h-full object-contain select-none" />
+          <div id="quiz-image-fallback" class="hidden flex-col items-center justify-center text-center p-4 text-slate-400">
+            <svg class="w-10 h-10 mb-2 text-slate-300" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+            </svg>
+            <p class="text-sm font-semibold text-slate-500">Image not found</p>
+            <p id="missing-filename" class="text-xs font-mono text-slate-400 mt-1 break-all"></p>
+          </div>
+        </div>
+
+        <!-- Clue Box -->
+        <div id="clue-box" class="hidden mb-4 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-sm">
+          <div class="flex items-center gap-2 font-bold text-xs uppercase tracking-wider text-amber-700 mb-1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            </svg>
+            <span>Clue: First Letter &amp; Length</span>
+          </div>
+          <div id="clue-text" class="font-mono text-sm sm:text-base font-semibold tracking-wide"></div>
+        </div>
+
+        <!-- Answer Form -->
+        <form id="answer-form" class="space-y-3" autocomplete="off">
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input id="answer-input" type="text" placeholder="Type the English name..."
+              class="flex-1 px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-[#0f294a] focus:outline-none text-base font-medium transition bg-slate-50 focus:bg-white" />
+            <button id="check-btn" type="submit"
+              class="px-7 py-3.5 rounded-2xl bg-[#0f294a] hover:bg-[#163a66] text-white font-bold text-base transition cursor-pointer shrink-0">
+              Check
+            </button>
+          </div>
+        </form>
+
+        <!-- Instant Feedback Box -->
+        <div id="feedback-box" class="hidden mt-4 p-4 rounded-2xl border text-sm sm:text-base">
+          <div id="feedback-title" class="font-extrabold text-base"></div>
+          <div id="feedback-detail" class="mt-1 text-sm"></div>
+        </div>
+
+        <!-- Action Row: Clue, Skip & Next -->
+        <div class="mt-5 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <button id="clue-btn" type="button"
+              class="px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span id="clue-btn-label">Clue</span>
+            </button>
+
+            <button id="skip-btn" type="button"
+              class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5">
+              <span>Skip</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+
+          <button id="next-btn" type="button"
+            class="hidden px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold shadow-md shadow-emerald-600/20 transition cursor-pointer flex items-center gap-1.5">
+            <span>Next Item</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: SUMMARY ==================== -->
+    <section id="view-summary" class="hidden max-w-4xl mx-auto space-y-6 animate-pop">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-10 text-center">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 mb-4">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0f294a]">Quiz Complete!</h2>
+        <p id="summary-subtitle" class="text-sm sm:text-base text-slate-600 mt-1">Great work practicing your office vocabulary.</p>
+
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-md mx-auto mt-6">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+            <div id="summary-score" class="text-2xl sm:text-3xl font-extrabold text-[#0f294a]">0/0</div>
+            <div class="text-xs font-semibold text-slate-500 mt-1">Score</div>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
+            <div id="summary-accuracy" class="text-2xl sm:text-3xl font-extrabold text-emerald-700">0%</div>
+            <div class="text-xs font-semibold text-emerald-700/80 mt-1">Accuracy</div>
+          </div>
+          <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4">
+            <div id="summary-missed-count" class="text-2xl sm:text-3xl font-extrabold text-rose-700">0</div>
+            <div class="text-xs font-semibold text-rose-700/80 mt-1">To Review</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 mt-7">
+          <button id="review-wrong-btn" type="button"
+            class="hidden px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-md shadow-emerald-600/20 transition cursor-pointer">
+            Review Wrong Words
+          </button>
+          <button id="restart-quiz-btn" type="button"
+            class="px-6 py-3 rounded-2xl bg-[#0f294a] hover:bg-[#163a66] text-white font-bold text-sm transition cursor-pointer">
+            Restart Quiz
+          </button>
+          <button id="summary-home-btn" type="button"
+            class="px-6 py-3 rounded-2xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm transition cursor-pointer">
+            Home
+          </button>
+        </div>
+      </div>
+
+      <!-- Wrong / Skipped Words Review Table -->
+      <div id="missed-review-card" class="hidden bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 bg-slate-50">
+          <h3 class="text-base sm:text-lg font-bold text-[#0f294a]">Words to Review</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-500">
+                <th class="px-6 py-3">Picture</th>
+                <th class="px-6 py-3">Correct Answer</th>
+                <th class="px-6 py-3">Your Answer</th>
+                <th class="px-6 py-3">Accepted Synonyms</th>
+              </tr>
+            </thead>
+            <tbody id="missed-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== PERSISTENT FOOTER ===================== -->
+  <footer class="bg-white border-t border-slate-200 py-5 px-4 mt-auto">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <div class="text-sm font-bold text-[#0f294a]">
+        Designed by Charles Reynolds, UCO, Angers, France
+      </div>
+      <div class="text-xs text-slate-500">
+        Office Supplies &amp; Equipment Quiz &bull; 54 Vocabulary Items
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== APPLICATION SCRIPT ===================== -->
+  <script>
+    // Complete 54-item vocabulary dataset (Gemini_Generated_Image (2).jpeg to (55).jpeg)
+    const ITEMS = [
+      { file: 'Gemini_Generated_Image (2).jpeg', name: 'paper clip', accepted: ['paper clip', 'paperclip', 'metal paper clip'] },
+      { file: 'Gemini_Generated_Image (3).jpeg', name: 'plastic paper clip', accepted: ['plastic paper clip', 'plastic paperclip', 'colored paper clip', 'paper clip'] },
+      { file: 'Gemini_Generated_Image (4).jpeg', name: 'drawing pin', accepted: ['drawing pin', 'drawing pins', 'thumbtack', 'thumbtacks', 'thumb tack'] },
+      { file: 'Gemini_Generated_Image (5).jpeg', name: 'push pin', accepted: ['push pin', 'pushpin', 'thumbtack'] },
+      { file: 'Gemini_Generated_Image (6).jpeg', name: 'binder clip', accepted: ['binder clip', 'bulldog clip', 'foldback clip', 'blinder clip'] },
+      { file: 'Gemini_Generated_Image (7).jpeg', name: 'rubber band', accepted: ['rubber band', 'rubber bands', 'elastic band', 'elastic bands'] },
+      { file: 'Gemini_Generated_Image (8).jpeg', name: 'staples', accepted: ['staples', 'staple'] },
+      { file: 'Gemini_Generated_Image (9).jpeg', name: 'glue stick', accepted: ['glue stick', 'gluestick', 'solid glue'] },
+      { file: 'Gemini_Generated_Image (10).jpeg', name: 'liquid glue', accepted: ['liquid glue', 'white glue', 'school glue', 'glue bottle', 'glue'] },
+      { file: 'Gemini_Generated_Image (11).jpeg', name: 'scotch tape', accepted: ['scotch tape', 'sellotape', 'sticky tape', 'tape dispenser', 'clear tape'] },
+      { file: 'Gemini_Generated_Image (12).jpeg', name: 'masking tape', accepted: ['masking tape', 'painter tape', 'paper tape'] },
+      { file: 'Gemini_Generated_Image (13).jpeg', name: 'sealing tape', accepted: ['sealing tape', 'packing tape', 'parcel tape', 'colored tape'] },
+      { file: 'Gemini_Generated_Image (14).jpeg', name: 'scissors', accepted: ['scissors', 'pair of scissors'] },
+      { file: 'Gemini_Generated_Image (15).jpeg', name: 'stapler', accepted: ['stapler', 'desk stapler'] },
+      { file: 'Gemini_Generated_Image (16).jpeg', name: 'correction pen', accepted: ['correction pen', 'white-out pen', 'tipp-ex pen', 'white out pen'] },
+      { file: 'Gemini_Generated_Image (17).jpeg', name: 'correction fluid', accepted: ['correction fluid', 'white-out', 'white out', 'tipp-ex', 'liquid paper'] },
+      { file: 'Gemini_Generated_Image (18).jpeg', name: 'highlighter', accepted: ['highlighter', 'highlighters', 'highlighter pen', 'highlighter pens'] },
+      { file: 'Gemini_Generated_Image (19).jpeg', name: 'file folder', accepted: ['file folder', 'folder', 'manila folder'] },
+      { file: 'Gemini_Generated_Image (20).jpeg', name: 'catalog envelope', accepted: ['catalog envelope', 'catalogue envelope', 'white envelope', 'envelope'] },
+      { file: 'Gemini_Generated_Image (21).jpeg', name: 'clasp envelope', accepted: ['clasp envelope', 'brown envelope', 'manila envelope', 'envelope'] },
+      { file: 'Gemini_Generated_Image (22).jpeg', name: 'mailer envelope', accepted: ['mailer envelope', 'padded envelope', 'bubble mailer', 'jiffy bag', 'mailer'] },
+      { file: 'Gemini_Generated_Image (23).jpeg', name: 'legal pad', accepted: ['legal pad', 'yellow pad', 'writing pad', 'notepad'] },
+      { file: 'Gemini_Generated_Image (24).jpeg', name: 'carbon pad', accepted: ['carbon pad', 'carbon paper', 'carbon sheet'] },
+      { file: 'Gemini_Generated_Image (25).jpeg', name: 'whiteboard markers', accepted: ['whiteboard markers', 'whiteboard marker', 'dry erase markers', 'dry erase marker', 'markers'] },
+      { file: 'Gemini_Generated_Image (26).jpeg', name: 'envelope', accepted: ['envelope', 'white envelope', 'letter envelope'] },
+      { file: 'Gemini_Generated_Image (27).jpeg', name: 'post-it pad', accepted: ['post-it pad', 'post it pad', 'post-it', 'post it', 'sticky notes', 'sticky note pad'] },
+      { file: 'Gemini_Generated_Image (28).jpeg', name: 'index card', accepted: ['index card', 'index cards', 'flashcard', 'flashcards', 'note card'] },
+      { file: 'Gemini_Generated_Image (29).jpeg', name: 'message pad', accepted: ['message pad', 'memo pad', 'note pad', 'notepad'] },
+      { file: 'Gemini_Generated_Image (30).jpeg', name: 'calculator', accepted: ['calculator', 'pocket calculator', 'calcualtor'] },
+      { file: 'Gemini_Generated_Image (31).jpeg', name: 'notepad', accepted: ['notepad', 'memo pad', 'spiral notepad', 'notebook'] },
+      { file: 'Gemini_Generated_Image (32).jpeg', name: 'whiteboard', accepted: ['whiteboard', 'white board', 'dry erase board'] },
+      { file: 'Gemini_Generated_Image (33).jpeg', name: 'laptop', accepted: ['laptop', 'laptop computer', 'notebook computer'] },
+      { file: 'Gemini_Generated_Image (34).jpeg', name: 'paper', accepted: ['paper', 'printer paper', 'stack of paper', 'copy paper'] },
+      { file: 'Gemini_Generated_Image (35).jpeg', name: 'desk lamp', accepted: ['desk lamp', 'lamp', 'reading lamp'] },
+      { file: 'Gemini_Generated_Image (36).jpeg', name: 'shredder', accepted: ['shredder', 'paper shredder'] },
+      { file: 'Gemini_Generated_Image (37).jpeg', name: 'projector', accepted: ['projector', 'overhead projector', 'video projector'] },
+      { file: 'Gemini_Generated_Image (38).jpeg', name: 'desk', accepted: ['desk', 'office desk', 'wooden desk'] },
+      { file: 'Gemini_Generated_Image (39).jpeg', name: 'filing cabinet', accepted: ['filing cabinet', 'file cabinet'] },
+      { file: 'Gemini_Generated_Image (40).jpeg', name: 'printer', accepted: ['printer', 'inkjet printer', 'laser printer'] },
+      { file: 'Gemini_Generated_Image (41).jpeg', name: 'dvd', accepted: ['dvd', 'cd', 'disc', 'disk', 'cd-rom'] },
+      { file: 'Gemini_Generated_Image (42).jpeg', name: 'photocopier', accepted: ['photocopier', 'copier', 'copy machine'] },
+      { file: 'Gemini_Generated_Image (43).jpeg', name: 'telephone', accepted: ['telephone', 'phone', 'cordless phone', 'office phone'] },
+      { file: 'Gemini_Generated_Image (44).jpeg', name: 'monitor', accepted: ['monitor', 'computer monitor', 'screen', 'computer screen'] },
+      { file: 'Gemini_Generated_Image (45).jpeg', name: 'water cooler', accepted: ['water cooler', 'water dispenser'] },
+      { file: 'Gemini_Generated_Image (46).jpeg', name: 'chair', accepted: ['chair', 'office chair', 'swivel chair', 'desk chair'] },
+      { file: 'Gemini_Generated_Image (47).jpeg', name: 'scanner', accepted: ['scanner', 'document scanner', 'flatbed scanner'] },
+      { file: 'Gemini_Generated_Image (48).jpeg', name: 'computer', accepted: ['computer', 'desktop computer', 'pc', 'desktop'] },
+      { file: 'Gemini_Generated_Image (49).jpeg', name: 'hole punch', accepted: ['hole punch', 'hole puncher', 'paper punch'] },
+      { file: 'Gemini_Generated_Image (50).jpeg', name: 'pencil sharpener', accepted: ['pencil sharpener', 'sharpener'] },
+      { file: 'Gemini_Generated_Image (51).jpeg', name: 'clipboard', accepted: ['clipboard', 'clip board'] },
+      { file: 'Gemini_Generated_Image (52).jpeg', name: 'pens and pencils', accepted: ['pens and pencils', 'pen and pencil', 'pens', 'pencils', 'stationery'] },
+      { file: 'Gemini_Generated_Image (53).jpeg', name: 'pen holder', accepted: ['pen holder', 'pencil holder', 'desk organizer', 'pen cup'] },
+      { file: 'Gemini_Generated_Image (54).jpeg', name: 'wastebasket', accepted: ['wastebasket', 'trash can', 'bin', 'rubbish bin', 'waste bin'] },
+      { file: 'Gemini_Generated_Image (55).jpeg', name: 'usb flash drive', accepted: ['usb flash drive', 'flash drive', 'usb drive', 'usb stick', 'memory stick', 'thumb drive'] }
+    ];
+
+    // Application state
+    let quizList = [];
+    let currentIndex = 0;
+    let score = 0;
+    let answeredCurrent = false;
+    let missedItems = [];
+
+    // DOM Elements
+    const viewSetup = document.getElementById('view-setup');
+    const viewQuiz = document.getElementById('view-quiz');
+    const viewSummary = document.getElementById('view-summary');
+    const navSetupBtn = document.getElementById('nav-setup-btn');
+
+    const shuffleToggle = document.getElementById('shuffle-toggle');
+    const startQuizBtn = document.getElementById('start-quiz-btn');
+
+    const quizModeBadge = document.getElementById('quiz-mode-badge');
+    const quizCounter = document.getElementById('quiz-counter');
+    const quizScoreEl = document.getElementById('quiz-score');
+    const quizProgressBar = document.getElementById('quiz-progress-bar');
+    const quizImage = document.getElementById('quiz-image');
+    const quizImageFallback = document.getElementById('quiz-image-fallback');
+    const missingFilename = document.getElementById('missing-filename');
+
+    const clueBox = document.getElementById('clue-box');
+    const clueText = document.getElementById('clue-text');
+    const clueBtn = document.getElementById('clue-btn');
+    const clueBtnLabel = document.getElementById('clue-btn-label');
+    const skipBtn = document.getElementById('skip-btn');
+
+    const answerForm = document.getElementById('answer-form');
+    const answerInput = document.getElementById('answer-input');
+    const checkBtn = document.getElementById('check-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const feedbackBox = document.getElementById('feedback-box');
+    const feedbackTitle = document.getElementById('feedback-title');
+    const feedbackDetail = document.getElementById('feedback-detail');
+
+    // Helpers
+    function normalize(str) {
+      return str.toLowerCase().trim().replace(/[-_]/g, ' ').replace(/\s+/g, ' ');
+    }
+
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function getImageSrc(item) {
+      return `images/${item.file}`;
+    }
+
+    function getFirstLetterHint(word) {
+      const clean = word.trim();
+      const first = clean[0].toUpperCase();
+      const masked = clean.split('').map((ch, idx) => {
+        if (idx === 0) return first;
+        if (ch === ' ' || ch === '-') return ` ${ch === ' ' ? '  ' : '-'} `;
+        return '_';
+      }).join(' ');
+      const letterCount = clean.replace(/[^a-zA-Z]/g, '').length;
+      return `${masked}  (${letterCount} letters)`;
+    }
+
+    // View switching
+    function showView(viewName) {
+      viewSetup.classList.add('hidden');
+      viewQuiz.classList.add('hidden');
+      viewSummary.classList.add('hidden');
+
+      if (viewName === 'setup') {
+        viewSetup.classList.remove('hidden');
+        navSetupBtn.classList.add('hidden');
+      } else if (viewName === 'quiz') {
+        viewQuiz.classList.remove('hidden');
+        navSetupBtn.classList.remove('hidden');
+      } else if (viewName === 'summary') {
+        viewSummary.classList.remove('hidden');
+        navSetupBtn.classList.remove('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Quiz Flow
+    function startQuiz(customItems = null) {
+      let pool = customItems ? [...customItems] : [...ITEMS];
+
+      if (shuffleToggle.checked && !customItems) {
+        pool = shuffleArray(pool);
+      }
+
+      quizList = pool;
+      currentIndex = 0;
+      score = 0;
+      missedItems = [];
+
+      if (customItems) {
+        quizModeBadge.classList.remove('hidden');
+      } else {
+        quizModeBadge.classList.add('hidden');
+      }
+
+      showView('quiz');
+      renderCurrentItem();
+    }
+
+    function renderCurrentItem() {
+      const item = quizList[currentIndex];
+      answeredCurrent = false;
+
+      quizCounter.textContent = `Item ${currentIndex + 1} of ${quizList.length}`;
+      quizScoreEl.textContent = score;
+      quizProgressBar.style.width = `${(currentIndex / quizList.length) * 100}%`;
+
+      // Load image
+      quizImageFallback.classList.add('hidden');
+      quizImageFallback.classList.remove('flex');
+      quizImage.classList.remove('hidden');
+      quizImage.onerror = () => {
+        quizImage.classList.add('hidden');
+        quizImageFallback.classList.remove('hidden');
+        quizImageFallback.classList.add('flex');
+        missingFilename.textContent = `images/${item.file}`;
+      };
+      quizImage.src = getImageSrc(item);
+
+      // Reset UI
+      clueBox.classList.add('hidden');
+      clueBtn.classList.remove('hidden');
+      clueBtn.disabled = false;
+      clueBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      clueBtnLabel.textContent = 'Clue';
+
+      skipBtn.classList.remove('hidden');
+      feedbackBox.classList.add('hidden');
+      nextBtn.classList.add('hidden');
+      checkBtn.classList.remove('hidden');
+
+      answerInput.value = '';
+      answerInput.disabled = false;
+      answerInput.className = 'flex-1 px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-[#0f294a] focus:outline-none text-base font-medium transition bg-slate-50 focus:bg-white';
+      setTimeout(() => answerInput.focus(), 50);
+    }
+
+    // Clue button: reveals first letter and letter count / blanks
+    clueBtn.addEventListener('click', () => {
+      const item = quizList[currentIndex];
+      clueBox.classList.remove('hidden');
+      clueText.textContent = getFirstLetterHint(item.name);
+      clueBtnLabel.textContent = 'Clue Shown';
+      clueBtn.disabled = true;
+      clueBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      answerInput.focus();
+    });
+
+    // Skip button: marks item as missed/wrong and moves to next question
+    skipBtn.addEventListener('click', () => {
+      if (answeredCurrent) {
+        goNext();
+        return;
+      }
+      const item = quizList[currentIndex];
+      missedItems.push({ item, userAnswer: 'Skipped' });
+      goNext();
+    });
+
+    // Check Answer
+    answerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (answeredCurrent) {
+        goNext();
+        return;
+      }
+
+      const raw = answerInput.value.trim();
+      if (!raw) return;
+
+      const item = quizList[currentIndex];
+      const userNorm = normalize(raw);
+      const isCorrect = item.accepted.some(acc => normalize(acc) === userNorm);
+
+      answeredCurrent = true;
+      answerInput.disabled = true;
+      checkBtn.classList.add('hidden');
+      clueBtn.classList.add('hidden');
+      skipBtn.classList.add('hidden');
+      nextBtn.classList.remove('hidden');
+      feedbackBox.classList.remove('hidden');
+
+      const altSynonyms = item.accepted.filter(a => normalize(a) !== normalize(item.name));
+      const synText = altSynonyms.length ? `Also accepted: ${altSynonyms.join(', ')}` : '';
+
+      if (isCorrect) {
+        score++;
+        quizScoreEl.textContent = score;
+        answerInput.className = 'flex-1 px-4 py-3.5 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 text-base font-bold';
+        feedbackBox.className = 'mt-4 p-4 rounded-2xl border border-emerald-200 bg-emerald-50 text-emerald-900';
+        feedbackTitle.textContent = 'Correct!';
+        feedbackDetail.textContent = synText ? `Answer: ${item.name} — ${synText}` : `Answer: ${item.name}`;
+      } else {
+        missedItems.push({ item, userAnswer: raw });
+        answerInput.className = 'flex-1 px-4 py-3.5 rounded-2xl border-2 border-rose-500 bg-rose-50 text-rose-900 text-base font-bold';
+        feedbackBox.className = 'mt-4 p-4 rounded-2xl border border-rose-200 bg-rose-50 text-rose-900';
+        feedbackTitle.textContent = `Not quite — it's "${item.name}"`;
+        feedbackDetail.textContent = synText || 'Try remembering this one for the review!';
+      }
+
+      nextBtn.focus();
+    });
+
+    function goNext() {
+      currentIndex++;
+      if (currentIndex >= quizList.length) {
+        quizProgressBar.style.width = '100%';
+        showSummary();
+      } else {
+        renderCurrentItem();
+      }
+    }
+
+    nextBtn.addEventListener('click', goNext);
+
+    // Summary View
+    function showSummary() {
+      const total = quizList.length;
+      const pct = total > 0 ? Math.round((score / total) * 100) : 0;
+
+      document.getElementById('summary-score').textContent = `${score}/${total}`;
+      document.getElementById('summary-accuracy').textContent = `${pct}%`;
+      document.getElementById('summary-missed-count').textContent = missedItems.length;
+
+      const subtitle = document.getElementById('summary-subtitle');
+      if (pct === 100) {
+        subtitle.textContent = 'Perfect score! You mastered every single item.';
+      } else if (pct >= 80) {
+        subtitle.textContent = 'Excellent job! Review the few words you missed below.';
+      } else {
+        subtitle.textContent = 'Good effort! Practice the words below to improve your score.';
+      }
+
+      const reviewWrongBtn = document.getElementById('review-wrong-btn');
+      const reviewCard = document.getElementById('missed-review-card');
+      const tableBody = document.getElementById('missed-table-body');
+
+      if (missedItems.length > 0) {
+        reviewWrongBtn.classList.remove('hidden');
+        reviewCard.classList.remove('hidden');
+        tableBody.innerHTML = missedItems.map(({ item, userAnswer }) => {
+          const syns = item.accepted.filter(a => normalize(a) !== normalize(item.name)).join(', ') || '—';
+          const isSkipped = userAnswer === 'Skipped';
+          return `
+            <tr class="hover:bg-slate-50/70">
+              <td class="px-6 py-3">
+                <img src="${getImageSrc(item)}" alt="${item.name}" class="w-14 h-14 object-contain rounded-xl border border-slate-200 bg-white p-1" />
+              </td>
+              <td class="px-6 py-3 font-bold text-[#0f294a]">${item.name}</td>
+              <td class="px-6 py-3 font-medium ${isSkipped ? 'text-amber-700 italic' : 'text-rose-700'}">${userAnswer}</td>
+              <td class="px-6 py-3 text-slate-500 text-xs">${syns}</td>
+            </tr>
+          `;
+        }).join('');
+      } else {
+        reviewWrongBtn.classList.add('hidden');
+        reviewCard.classList.add('hidden');
+      }
+
+      showView('summary');
+    }
+
+    // Event bindings
+    startQuizBtn.addEventListener('click', () => startQuiz());
+    navSetupBtn.addEventListener('click', () => showView('setup'));
+    document.getElementById('summary-home-btn').addEventListener('click', () => showView('setup'));
+    document.getElementById('restart-quiz-btn').addEventListener('click', () => startQuiz());
+    document.getElementById('review-wrong-btn').addEventListener('click', () => {
+      startQuiz(missedItems.map(m => m.item));
+    });
+  </script>
+</body>
+</html>
